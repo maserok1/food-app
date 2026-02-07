@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ рациона питания</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .product-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h1 class="text-center text-primary">Анализ рациона питания</h1>
+    <hr>
+
+    <!-- Форма добавления нового продукта -->
+    <h2 class="text-center">Добавить свой продукт</h2>
+    <form action="/" method="post" class="text-center">
+        <input type="text" name="new_product" placeholder="Название продукта" class="form-control w-50 mx-auto mb-2" required>
+        <input type="number" name="new_calories" placeholder="Калории" class="form-control w-50 mx-auto mb-2" required>
+        <input type="number" name="new_protein" placeholder="Белок (г)" class="form-control w-50 mx-auto mb-2" required>
+        <input type="number" name="new_fat" placeholder="Жиры (г)" class="form-control w-50 mx-auto mb-2" required>
+        <input type="number" name="new_carbohydrates" placeholder="Углеводы (г)" class="form-control w-50 mx-auto mb-2" required>
+        <button type="submit" class="btn btn-primary">Добавить</button>
+    </form>
+
+    <h2 class="text-center mt-4">Выберите продукты</h2>
+    <form action="/plot" method="post">
+        <div class="row justify-content-center">
+            {% for product, image in products %}
+            <div class="col-md-2 text-center product-container">
+                <img src="{{ url_for('static', filename='images/' + image) }}" class="product-image mb-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="products" value="{{ product }}" id="{{ product }}">
+                    <label class="form-check-label" for="{{ product }}">{{ product }}</label>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <br>
+
+        <!-- Выбор параметров для построения графиков -->
+        <h2 class="text-center">Выберите параметры для графика</h2>
+        <div class="d-flex justify-content-center flex-wrap">
+            <div class="form-check m-2">
+                <input class="form-check-input" type="checkbox" name="metrics" value="Калории" id="calories" checked>
+                <label class="form-check-label" for="calories">Калории</label>
+            </div>
+            <div class="form-check m-2">
+                <input class="form-check-input" type="checkbox" name="metrics" value="Белок" id="protein">
+                <label class="form-check-label" for="protein">Белок</label>
+            </div>
+            <div class="form-check m-2">
+                <input class="form-check-input" type="checkbox" name="metrics" value="Жиры" id="fat">
+                <label class="form-check-label" for="fat">Жиры</label>
+            </div>
+            <div class="form-check m-2">
+                <input class="form-check-input" type="checkbox" name="metrics" value="Углеводы" id="carbs">
+                <label class="form-check-label" for="carbs">Углеводы</label>
+            </div>
+        </div>
+        <br>
+
+     <div style="text-align:center">
+        <button type="submit" class="btn btn-success">Построить график</button>
+     </div>
+    </form>
+
+    {% if avg_calories is not none %}
+        <div class="alert alert-info text-center mt-3">
+            <strong>Средняя калорийность выбранных продуктов: {{ avg_calories }} ккал</strong>
+        </div>
+    {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
